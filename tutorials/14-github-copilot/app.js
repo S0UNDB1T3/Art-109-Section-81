@@ -9,3 +9,85 @@ tempo.oninput=()=>document.querySelector('#bpm').textContent=tempo.value+' BPM';
 function sync(){buttons.forEach((row,r)=>row.forEach((b,c)=>b.setAttribute('aria-pressed',pattern[r][c])));}
 document.querySelector('#reset').onclick=()=>{pattern=names.map(()=>Array(16).fill(false));sync();};
 document.querySelector('#preset').onclick=()=>{pattern=names.map(()=>Array(16).fill(false));[[0,4,8,12],[4,12],[0,2,4,6,8,10,12,14],[0,7,10]].forEach((list,r)=>list.forEach(c=>pattern[r][c]=true));sync();};document.querySelector('#preset').click();
+
+// Groove memory: GitHub Copilot Chat generated the Save/Recall implementation.
+// OpenAI Codex integrated it and refined the validation and tempo label.
+(() => {
+  const storageKey = "beat-box.groove.v1";
+  const tempoInput = document.querySelector("#tempo");
+  const bpmOutput = document.querySelector("#bpm");
+  const status = document.querySelector("#status");
+  const saveButton = document.querySelector("#save-groove");
+  const recallButton = document.querySelector("#recall-groove");
+
+  function validPattern(value) {
+    return Array.isArray(value) &&
+      value.length === 4 &&
+      value.every(track =>
+        Array.isArray(track) &&
+        track.length === 16 &&
+        track.every(step => typeof step === "boolean")
+      );
+  }
+
+  function validBpm(value) {
+    return Number.isInteger(value) && value >= 60 && value <= 180;
+  }
+
+  saveButton.addEventListener("click", () => {
+    const bpm = Number(tempoInput.value);
+
+    if (!validPattern(pattern) || !validBpm(bpm)) {
+      status.textContent = "Could not save: the groove or tempo is invalid.";
+      return;
+    }
+
+    const groove = { version: 1, pattern, bpm };
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(groove));
+      status.textContent = "Groove saved in this browser.";
+    } catch {
+      status.textContent = "Could not save: browser storage is unavailable.";
+    }
+  });
+
+  recallButton.addEventListener("click", () => {
+    let saved;
+
+    try {
+      saved = localStorage.getItem(storageKey);
+    } catch {
+      status.textContent = "Could not recall: browser storage is unavailable.";
+      return;
+    }
+
+    if (saved === null) {
+      status.textContent = "No saved groove was found.";
+      return;
+    }
+
+    let groove;
+    try {
+      groove = JSON.parse(saved);
+    } catch {
+      status.textContent = "Could not recall: the saved groove is malformed.";
+      return;
+    }
+
+    if (
+      !groove || groove.version !== 1 ||
+      !validPattern(groove.pattern) ||
+      !validBpm(groove.bpm)
+    ) {
+      status.textContent = "Could not recall: the saved groove is malformed.";
+      return;
+    }
+
+    pattern = groove.pattern.map(track => track.slice());
+    tempoInput.value = groove.bpm;
+    bpmOutput.textContent = tempoInput.value + " BPM";
+    sync();
+    status.textContent = "Groove recalled.";
+  });
+})();
