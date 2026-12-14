@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111412">
+  <meta name="description" content="An interactive television about what happens when the signal starts watching you back.">
+  <title>NO SIGNAL | An interactive digital broadcast</title>
+  <link rel="icon" href="media/station.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="signal.js"></script>
+  <script defer src="broadcast.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#channels">Skip to channel controls</a>
+  <main class="shell">
+    <header class="mast">
+      <span class="station"><img src="media/station.svg" alt="" width="34" height="34"> PUBLIC ACCESS <span>／</span> RECEIVER 04</span>
+      <span class="mast-right">INDEPENDENT TRANSMISSION <span>•••</span></span>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">NO&nbsp;SIGNAL<span aria-hidden="true">.</span></h1>
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="led" aria-hidden="true"></span> An interactive digital broadcast</p>
+        <p>A television that remembers what you watch.</p>
+      </div>
+    </section>
+
+    <div class="console">
+      <section class="display" aria-labelledby="broadcast-label">
+        <div class="bezel">
+          <div class="bezel-top">
+            <h2 id="broadcast-label">MONITOR <span aria-hidden="true">／</span> NTSC</h2>
+            <span class="onair"><i class="led" aria-hidden="true"></i> <span id="on-air">On air</span></span>
+          </div>
+          <div class="screen" id="screen" data-channel="1" data-stage="0" data-power="on">
+            <canvas id="picture" width="960" height="600" aria-hidden="true"></canvas>
+            <div class="glass" aria-hidden="true"></div>
+            <div class="screen-hud" aria-hidden="true">
+              <span id="screen-channel">CH 01</span>
+              <span id="screen-clock">00:00</span>
+            </div>
+            <div class="screen-title" aria-hidden="true">
+              <span id="genre">Ambient relay</span>
+              <strong id="screen-name">After Hours</strong>
+            </div>
+            <div id="echo-card" class="echo-card" hidden aria-hidden="true">
+              <span>RESIDUAL SIGNAL</span>
+              <strong id="echo-copy"></strong>
+            </div>
+            <div class="interrupt" aria-hidden="true">
+              <span>PAID ATTENTION <b>／</b> SIGNAL INTERRUPTION</span>
+              <strong id="interrupt-copy">STAY A LITTLE LONGER.</strong>
+            </div>
+            <div class="standby" aria-hidden="true">
+              <i></i>
+              <span>STANDBY</span>
+              <strong>NO SIGNAL</strong>
+            </div>
+          </div>
+          <div class="bezel-bottom">
+            <span class="speaker" aria-hidden="true"></span>
+            <span>NO INPUT DATA IS TRANSMITTED</span>
+            <span class="speaker" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p id="now-playing" class="now-playing">After Hours: a night commute looping under a paper sun.</p>
+      </section>
+
+      <aside class="receiver" aria-labelledby="receiver-title">
+        <div class="receiver-head">
+          <p class="eyebrow">MANUAL TUNING</p>
+          <h2 id="receiver-title">Receiver</h2>
+          <p id="controls-help">Tune with the buttons or press 1–4. Stay on a channel and see what follows you.</p>
+        </div>
+        <div class="channels" id="channels" role="group" aria-label="Choose a channel" aria-describedby="controls-help">
+          <button type="button" data-tune="0" aria-pressed="true">
+            <span class="channel-number">01</span><span class="channel-text"><strong>After Hours</strong><small>AMBIENT RELAY</small></span><span class="channel-marker" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-tune="1" aria-pressed="false">
+            <span class="channel-number">02</span><span class="channel-text"><strong>Buy Now</strong><small>SPONSORED FEED</small></span><span class="channel-marker" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-tune="2" aria-pressed="false">
+            <span class="channel-number">03</span><span class="channel-text"><strong>For You</strong><small>FEEDBACK LOOP</small></span><span class="channel-marker" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-tune="3" aria-pressed="false">
+            <span class="channel-number">04</span><span class="channel-text"><strong>Dead Air</strong><small>UNPROGRAMMED</small></span><span class="channel-marker" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="switches" role="group" aria-label="Receiver settings">
+          <button type="button" id="power" aria-label="Receiver power" aria-pressed="true">POWER <span id="power-state" aria-hidden="true">ON</span></button>
+          <button type="button" id="sound" aria-label="Enable sound" aria-pressed="false">SOUND <span id="sound-state" aria-hidden="true">OFF</span></button>
+          <button type="button" id="motion" aria-label="Enable motion" aria-pressed="true">MOTION <span id="motion-state" aria-hidden="true">ON</span></button>
+        </div>
+        <div class="meter-section">
+          <div class="meter-label"><label for="pressure">Attention held</label><output id="pressure-text" aria-live="off">00%</output></div>
+          <meter id="pressure" min="0" max="100" value="0" aria-label="Attention held">0%</meter>
+          <p id="pressure-note">The receiver is listening.</p>
+        </div>
+        <button type="button" class="clear" id="reset">Clear memory</button>
+        <span class="visually-hidden" id="announcement" role="status"></span>
+      </aside>
+    </div>
+
+    <div class="notes">
+      <div>
+        <p class="eyebrow">TRANSMISSION NOTE</p>
+        <p>Channel 04 lets the signal cool off. To erase what the receiver remembers, clear its memory or reload the page. The dwell timer runs only in this tab; it is not sent anywhere.</p>
+      </div>
+      <div class="credits">
+        <p class="eyebrow">AN ARTWORK BY</p>
+        <p>Richard Allen Rojas-Rangel <span>／</span> ART 109</p>
+      </div>
+    </div>
+    <noscript><p class="now-playing">Turn on JavaScript to tune the receiver and see the live broadcast.</p></noscript>
+  </main>
+</body>
+</html>
